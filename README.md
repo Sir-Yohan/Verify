@@ -1,17 +1,13 @@
-# E-Certificate Verification System
-
-## Borno State University - Senior Project
+# Verify (E-Certificate Verification System)
 
 **Project Title:** Design and Implementation of an E-certificate Verification System  
-**Student Level:** 400-Level Computer Science  
-**Institution:** Borno State University  
 **Development Framework:** Raw HTML, CSS, JavaScript, PHP, MySQL  
-**Author:** Manus AI  
+**Author:** Yohanna Ishaku  
 **Date:** July 2025  
 
 ## 🎯 Project Overview
 
-This project presents a comprehensive e-certificate verification system designed specifically for Borno State University. The system provides secure, instant verification of academic certificates while maintaining contemporary web design standards and professional functionality.
+This project presents a comprehensive e-certificate verification system designed specifically for higher institutions. The system provides secure, instant verification of academic certificates while maintaining contemporary web design standards and professional functionality.
 
 ### ✨ Key Features
 
@@ -79,4 +75,4 @@ Exports certificate data as a formatted PDF document using jsPDF with AutoTable 
 
 ## 📞 Support
 
-This project is developed as an academic exercise for Borno State University. The system is designed for educational and institutional use. All code and documentation are provided for learning and implementation purposes.
+This project is developed as an academic exercise for higher institutions. The system is designed for educational and institutional use. All code and documentation are provided for learning and implementation purposes.
