@@ -1,0 +1,18 @@
+  
+[2025-09-22 11:03:38] Login attempt with input: {"username":"Aisha","password":"Aisha"}
+[2025-09-22 11:03:38] User not found: Aisha
+[2025-09-22 11:04:20] Login attempt with input: {"username":"Admin","password":"Verify"}
+[2025-09-22 11:04:20] User found: Admin
+[2025-09-22 11:04:20] Password verified. Login successful. Session data: {"admin_logged_in":true,"admin_id":1,"admin_username":"Admin"}
+[2025-09-22 11:12:34] Login attempt with input: {"username":"Admin","password":"Verify"}
+[2025-09-22 11:12:34] User found: Admin
+[2025-09-22 11:12:34] Password verified. Login successful. Session data: {"admin_logged_in":true,"admin_id":1,"admin_username":"Admin"}
+[2025-09-22 12:08:29] Login attempt with input: {"username":"User","password":"1234"}
+[2025-09-22 12:08:29] User found: User
+[2025-09-22 12:08:30] Password verified. Login successful. Session data: {"admin_logged_in":true,"admin_id":2,"admin_username":"User"}
+[2025-09-22 12:10:35] Login attempt with input: {"username":"User","password":"1234"}
+[2025-09-22 12:10:35] User found: User
+[2025-09-22 12:10:35] Password verified. Login successful. Session data: {"admin_logged_in":true,"admin_id":2,"admin_username":"User"}
+[2025-09-22 12:13:26] Login attempt with input: {"username":"User","password":"1234"}
+[2025-09-22 12:13:26] User found: User
+[2025-09-22 12:13:26] Password verified. Login successful. Session data: {"admin_logged_in":true,"admin_id":2,"admin_username":"User"}

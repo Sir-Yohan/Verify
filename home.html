@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=1.1">
+</head>
+<body class="responsive-body">
+    <!-- Header -->
+    <header class="header" style="background-color: rgb(216, 218, 219);">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <!-- <img src="assets/images/university_logo.png" alt="<strong>Verify</strong>" class="logo-img"> -->
+                    <span class="logo-text"><strong style="font-size: xx-large;">Verify</strong></span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" id="logoutBtn" class="nav-link">Logout</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <img src="assets/images/university_campus.jpg" alt="University Campus" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title" style="text-shadow: 6px 6px 2px black;">Verify Your E-Certificate</h1>
+                <p class="hero-subtitle" style="text-shadow: -2px 0 black, 0 2px black, 2px 0 black, 0 -2px black;">Quick and secure verification system</p>
+                <div class="verification-form">
+                    <div class="form-group">
+                        <input type="text" id="certificateId" class="form-input" placeholder="Enter Certificate ID" required>
+                        <button type="button" id="verifyBtn" class="btn btn-primary">
+                            <span class="btn-text">Verify Certificate</span>
+                            <div class="btn-loader hidden">
+                                <div class="spinner"></div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Verification System?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/images/trust_icon.png" alt="Secure">
+                    </div>
+                    <h3 class="feature-title">Secure</h3>
+                    <p class="feature-description">Advanced security measures protect your certificate data</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/images/verified_icon.png" alt="Instant">
+                    </div>
+                    <h3 class="feature-title">Instant</h3>
+                    <p class="feature-description">Get verification results in seconds, not days</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img src="assets/images/certificate_icon.png" alt="Authentic">
+                    </div>
+                    <h3 class="feature-title">Authentic</h3>
+                    <p class="feature-description">Verified directly from university records</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Result Section -->
+    <section id="verification-result" class="verification-result hidden">
+        <div class="container">
+            <div class="result-card">
+                <div id="result-content">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section hidden">
+        <div class="container">
+            <div class="dashboard-nav">
+                <a href="#dashboard" class="dashboard-nav-link active">Dashboard</a>
+                <a href="#add-certificate" class="dashboard-nav-link">Add Certificate</a>
+                <a href="#view-certificates" class="dashboard-nav-link">View Certificates</a>
+            </div>
+            <h1 class="page-title">Admin Dashboard</h1>
+            
+            <!-- Key Metrics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="totalCertificates">0</h3>
+                        <p class="stat-label">Total Certificates</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="recentVerifications">0</h3>
+                        <p class="stat-label">Recent Verifications</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="verifiedCertificates">0</h3>
+                        <p class="stat-label">Verified Certificates</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3 class="chart-title">Certificates by Program</h3>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="programChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3 class="chart-title">Certificate Issuance Trend</h3>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3 class="section-title">Recent Certificates</h3>
+                <div class="activity-list" id="recentCertificatesList">
+                    <!-- Recent certificates will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Certificate Section -->
+    <section id="add-certificate" class="add-certificate-section hidden">
+        <div class="container">
+            <div class="dashboard-nav">
+                <a href="#dashboard" class="dashboard-nav-link">Dashboard</a>
+                <a href="#add-certificate" class="dashboard-nav-link active">Add Certificate</a>
+                <a href="#view-certificates" class="dashboard-nav-link">View Certificates</a>
+            </div>
+            <h2 class="section-title">Add New Certificate</h2>
+            <div class="form-container">
+                <form id="addCertificateForm" class="certificate-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName" class="form-label">Student Name</label>
+                            <input type="text" id="studentName" name="studentName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="certificateId" class="form-label">Certificate ID</label>
+                            <input type="text" id="certificateId" name="certificateId" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="issueDate" class="form-label">Issue Date</label>
+                            <input type="date" id="issueDate" name="issueDate" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="program" class="form-label">Program/Course</label>
+                            <input type="text" id="program" name="program" class="form-input" required>
+                        </div>
+                    </div>
+                    <div id="add-error-message" class="error-message hidden"></div>
+                    <div id="add-success-message" class="success-message hidden"></div>
+                    <div class="form-actions">
+                        <button type="button" id="generateQRBtn" class="btn btn-secondary">Generate QR Code</button>
+                        <button type="submit" class="btn btn-primary">Add Certificate</button>
+                    </div>
+                </form>
+                <div id="qr-code-display" class="qr-code-container hidden">
+                    <h3>Generated QR Code:</h3>
+                    <div id="qr-code"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- View Certificates Section -->
+    <section id="view-certificates" class="view-certificates-section hidden">
+        <div class="container">
+            <div class="dashboard-nav">
+                <a href="#dashboard" class="dashboard-nav-link">Dashboard</a>
+                <a href="#add-certificate" class="dashboard-nav-link">Add Certificate</a>
+                <a href="#view-certificates" class="dashboard-nav-link active">View Certificates</a>
+            </div>
+            <h2 class="section-title">Manage Certificates</h2>
+            <div class="table-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search certificates...">
+                </div>
+                <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+                <button id="exportCsvBtn" class="btn btn-secondary">Export as CSV</button>
+                <button id="exportPdfBtn" class="btn btn-secondary">Export as PDF</button>
+            </div>
+            <div class="table-container">
+                <table id="certificatesTable" class="certificates-table">
+                    <thead>
+                        <tr>
+                            <th>Certificate ID</th>
+                            <th>Student Name</th>
+                            <th>Program</th>
+                            <th>Issue Date</th>
+                            <th>QR Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="certificatesTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="paginationControls" class="pagination-controls">
+                <!-- Pagination buttons will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Certificate Modal -->
+    <div id="editCertificateModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 class="section-title">Edit Certificate</h2>
+            <form id="editCertificateForm" class="certificate-form">
+                <input type="hidden" id="editCertificateId" name="id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editStudentName" class="form-label">Student Name</label>
+                        <input type="text" id="editStudentName" name="student_name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCertificateNumber" class="form-label">Certificate ID</label>
+                        <input type="text" id="editCertificateNumber" name="certificate_id" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editIssueDate" class="form-label">Issue Date</label>
+                        <input type="date" id="editIssueDate" name="issue_date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProgram" class="form-label">Program/Course</label>
+                        <input type="text" id="editProgram" name="program" class="form-input" required>
+                    </div>
+                </div>
+                <div id="edit-error-message" class="error-message hidden"></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Certificate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 class="footer-title"><strong>Verify</strong></h4>
+                    <p class="footer-text">E-Certificate Verification System</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <strong>Verify</strong>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/libs/chart.min.js"></script>
+    <script src="js/libs/jspdf.umd.min.js"></script>
+    <script src="js/libs/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        // Initialize jsPDF
+        if (typeof window.jspdf === 'undefined') {
+            window.jspdf = window.jspdf || {};
+        }
+    </script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
